@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\Api\Master;
 
-use App\DTOs\Master\ProductType\CreateProductTypeDTO;
-use App\DTOs\Master\ProductType\UpdateProductTypeDTO;
+use App\DTOs\Master\ProductType\{CreateProductTypeDTO, UpdateProductTypeDTO};
 use App\Exceptions\BadRequestException;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Master\ProductType\CreateProductTypeRequest;
-use App\Http\Requests\Master\ProductType\UpdateProductTypeRequest;
+use App\Http\Requests\Master\ProductType\{CreateProductTypeRequest, UpdateProductTypeRequest};
 use App\Services\Master\ProductTypeService;
 use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;

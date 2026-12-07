@@ -22,6 +22,11 @@ class ProductLicenseTypeController extends Controller
         $this->productLicenseTypeService = $productLicenseTypeService;
     }
 
+    /**
+     * List all ProductLicenseType
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function index(): JsonResponse
     {
         try {
@@ -44,6 +49,12 @@ class ProductLicenseTypeController extends Controller
         }
     }
 
+    /**
+     * Show a Product License Type
+     * 
+     * @param  int  $id
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function show(int $id): JsonResponse
     {
         try {
@@ -66,6 +77,12 @@ class ProductLicenseTypeController extends Controller
         }
     }
 
+    /**
+     * Store a ProductLicenseType
+     *
+     * @param  CreateProductLicenseTypeRequest  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function store(CreateProductLicenseTypeRequest $request): JsonResponse
     {
         try {
@@ -90,6 +107,13 @@ class ProductLicenseTypeController extends Controller
         }
     }
 
+    /**
+     * Update a ProductLicenseType
+     *
+     * @param  int  $id
+     * @param  UpdateProductLicenseTypeRequest  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function update(UpdateProductLicenseTypeRequest $request, int $id): JsonResponse
     {
         try {

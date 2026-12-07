@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Master\{
     CountryController,
     CustomerAddressController,
     CustomerController,
+    CustomerGroupController,
     DriverController,
     MachineInjectionController,
     MachinePressingController,
@@ -119,6 +120,14 @@ Route::prefix('customer-addresses')->group(function () {
     Route::post('/', [CustomerAddressController::class, 'store']);
     Route::put('{id}', [CustomerAddressController::class, 'update']);
     Route::delete('{id}', [CustomerAddressController::class, 'delete']);
+});
+
+Route::prefix('customer-groups')->group(function () {
+    Route::get('/', [CustomerGroupController::class, 'index']);
+    Route::get('check', [CustomerGroupController::class, 'check']);
+    Route::get('{id}', [CustomerGroupController::class, 'show']);
+    Route::post('/', [CustomerGroupController::class, 'store']);
+    Route::put('{id}', [CustomerGroupController::class, 'update']);
 });
 
 Route::prefix('drivers')->group(function () {

@@ -4,20 +4,21 @@ namespace App\DTOs\{{module}};
 
 // php namespace
 use App\DTOs\BaseDTO;
-use Illuminate\Http\Request;
 
 class {{name}}DTO extends BaseDTO
 {
     // Define properties here
     // public $property;
 
-    public function __construct(  )
+    public function __construct(
+        
+    )
     {
 
     }
 
 
-    public static function fromRequest(Request $request): static
+    public static function fromArray(array $data): static
     {
         return new static(
             

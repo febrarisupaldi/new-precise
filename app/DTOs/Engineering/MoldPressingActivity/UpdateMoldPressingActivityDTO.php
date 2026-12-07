@@ -13,26 +13,30 @@ class UpdateMoldPressingActivityDTO extends BaseDTO
     use AuditDTO;
 
     public function __construct(
-        public readonly int $mold_pressing_hd_id,
+        public readonly ?int $mold_pressing_hd_id,
         public readonly string $activity_date,
         public readonly string $activity_type,
         public readonly string $location,
+        public readonly ?int $mold_repair_request_ml_hd_id,
         public readonly ?string $description,
+        public readonly ?int $mold_do_hd_id,
         public readonly string $updated_by,
         public readonly string $reason
     ) {}
 
 
-    public static function fromRequest(Request $request): static
+    public static function fromArray(array $data): static
     {
         return new static(
-            mold_pressing_hd_id: (int) $request->input('mold_pressing_hd_id'),
-            activity_date: (string) $request->input('activity_date') ?? $request->input('trans_date'),
-            activity_type: (string) $request->input('mold_status_code'),
-            location: (string) $request->input('location'),
-            description: (string) $request->input('description'),
-            updated_by: (string) $request->input('updated_by'),
-            reason: (string) $request->input('reason')
+            mold_pressing_hd_id: isset($data['mold_pressing_hd_id']) ? (int) $data['mold_pressing_hd_id'] : null,
+            activity_date: (string) $data['activity_date'] ?? $data['trans_date'],
+            activity_type: (string) $data['mold_status_code'],
+            location: (string) $data['location'],
+            mold_repair_request_ml_hd_id: isset($data['mold_repair_request_ml_hd_id']) ? (int) $data['mold_repair_request_ml_hd_id'] : null,
+            description: isset($data['description']) ? (string) $data['description'] : null,
+            mold_do_hd_id: isset($data['mold_do_hd_id']) ? (int) $data['mold_do_hd_id'] : null,
+            updated_by: (string) $data['updated_by'],
+            reason: (string) $data['reason']
         );
     }
 }

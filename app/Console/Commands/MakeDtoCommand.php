@@ -60,7 +60,7 @@ class MakeDtoCommand extends Command
         /** * Update DTO */
         elseif (Str::startsWith($name, 'Update')) {
             $headers = "\nuse App\DTOs\Traits\AuditDTO;\n";
-            $auditFields = " use AuditDTO;\n public string \$updated_by;\n" . " public string \$reason;\n";
+            $auditFields = " use AuditDTO;\n public readonly string \$updated_by;\n" . " public readonly string \$reason;\n";
             $auditMapping = " \$dto->updated_by = \$request->input('updated_by');\n" . " \$dto->reason = \$request->input('reason');\n";
             $stub = str_replace("// php namespace", $headers, $stub);
             $stub = str_replace('// public $property;', $auditFields, $stub);

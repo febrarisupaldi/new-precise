@@ -189,6 +189,22 @@ return [
             ['address_type_id', 'customer_id']
         ]
     ],
+    'customer_group' => [
+        'table' => 'precise.customer_group',
+        'primary_key' => 'customer_group_id',
+        'default_alias' => 'cg',
+        'columns' => [
+            'customer_group_id',
+            'group_code',
+            'group_name',
+            'group_description',
+            'created_on',
+            'created_by',
+            'updated_on',
+            'updated_by'
+        ],
+        'exists' => []
+    ],
     'country' => [
         'table' => 'precise.country',
         'primary_key' => 'country_id',

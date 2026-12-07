@@ -6,8 +6,8 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
-        "dedoc/scramble": "^0.13.34",
+        "php": "^8.5",
+        "dedoc/scramble": "^0.13.51",
         "laravel/framework": "^13.0",
         "laravel/tinker": "*",
         "opcodesio/log-viewer": "*",
