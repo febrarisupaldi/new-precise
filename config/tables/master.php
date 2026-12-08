@@ -205,6 +205,21 @@ return [
         ],
         'exists' => []
     ],
+    'customer_group_member' => [
+        'table' => 'precise.customer_group_member',
+        'primary_key' => 'customer_group_member_id',
+        'default_alias' => 'cgm',
+        'columns' => [
+            'customer_group_member_id',
+            'customer_id',
+            'customer_group_id',
+            'created_on',
+            'created_by',
+            'updated_on',
+            'updated_by'
+        ],
+        'exists' => [],
+    ],
     'country' => [
         'table' => 'precise.country',
         'primary_key' => 'country_id',

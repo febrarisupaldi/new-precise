@@ -71,6 +71,18 @@ abstract class BaseRepository
             ->delete();
     }
 
+    public function upsert(
+        array $data,
+        array $uniqueBy,
+        array $update
+    ): int {
+        return DB::table($this->table)->upsert(
+            $data,
+            $uniqueBy,
+            $update
+        );
+    }
+
     public function deleteIn(array $data): bool
     {
         return DB::table(preg_replace('/\s+as\s+.+/i', '', $this->table->from()))
